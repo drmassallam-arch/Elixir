@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Herb–Drug Interaction Checker (MVP)</title>
+  <style>
+    :root { --bg:#0b0c10; --card:#15171c; --muted:#aab2bf; --text:#e6edf3; --accent:#4aa3ff; --ok:#39d353; --warn:#ffb224; --bad:#ff5c5c; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+    .wrap{max-width:860px;margin:40px auto;padding:0 16px}
+    header h1{font-size:26px;margin:0 0 6px} header p{margin:0 0 20px;color:var(--muted)}
+    .card{background:var(--card);border:1px solid #242731;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+    label{display:block;font-weight:600;margin:.25rem 0 .35rem}
+    input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2a2f3a;background:#0f1116;color:var(--text)}
+    .row{display:grid;gap:14px;grid-template-columns:1fr; margin-bottom:14px}
+    @media(min-width:720px){.row{grid-template-columns:1fr 1fr}}
+    button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#001b3a;font-weight:700}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .hint{color:var(--muted);font-size:13px}
+    .badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid #2a2f3a}
+    .sev-high{background:rgba(255,92,92,.12);border-color:#b03c3c;color:#ff8080}
+    .sev-medium{background:rgba(255,178,36,.12);border-color:#996a1a;color:#ffcc80}
+    .sev-low{background:rgba(57,211,83,.12);border-color:#1e7a38;color:#a6f3b6}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    .result{margin-top:18px}
+    .list{display:grid;gap:10px;margin:10px 0 0;padding:0}
+    .list li{list-style:none;padding:12px;border:1px solid #242731;border-radius:12px;background:#0f1116}
+    footer{margin-top:26px;color:var(--muted);font-size:12px}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Herb–Drug Interaction Checker</h1>
+      <p class="muted">Type a drug and a herb. Results include mechanism, severity, guidance, and reputable sources. <strong>Not medical advice.</strong></p>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="drug">Drug</label>
+          <input id="drug" list="druglist" placeholder="e.g., warfarin, cyclosporine, ethinyl estradiol…" autofocus />
+          <datalist id="druglist"></datalist>
+          <div class="hint">Generic or brand is fine.</div>
+        </div>
+        <div>
+          <label for="herb">Herb</label>
+          <input id="herb" list="herblist" placeholder="e.g., St. John's wort, ginkgo, licorice…" />
+          <datalist id="herblist"></datalist>
+          <div class="hint">Common or Latin name.</div>
+        </div>
+      </div>
+      <button id="checkBtn">Check interaction</button>
+      <div id="msg" class="hint" style="margin-top:10px;"></div>
+      <div id="out" class="result"></div>
+    </div>
+
+    <footer>
+      <div>Data are compiled from NIH/NCCIH, MedlinePlus, FDA, MSKCC, and peer-reviewed literature. Evidence quality varies by pair; see links.</div>
+      <div>For normalization of drug names at scale, consider NIH <a href="https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html" target="_blank" rel="noopener">RxNorm/RxTerms APIs</a> (free). Note: RxNav’s <em>drug-drug</em> interaction API was discontinued in 2024. :contentReference[oaicite:8]{index=8}</div>
+    </footer>
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    const msg = document.getElementById('msg');
+    const drugInput = document.getElementById('drug');
+    const herbInput = document.getElementById('herb');
+    const druglist = document.getElementById('druglist');
+    const herblist = document.getElementById('herblist');
+
+    let DATA = [];
+
+    function norm(s){ return (s||"").toLowerCase().trim(); }
+
+    function unique(arr){ return [...new Set(arr)].sort((a,b)=>a.localeCompare(b)); }
+
+    function severityBadge(sev){
+      const cls = sev==='high'?'sev-high':sev==='medium'?'sev-medium':'sev-low';
+      const label = sev ? sev.toUpperCase() : 'N/A';
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function populateLists(){
+      const drugs = [];
+      const herbs = [];
+      DATA.forEach(r=>{
+        drugs.push(r.drug_generic);
+        (r.drug_synonyms||[]).forEach(s=>drugs.push(s));
+        herbs.push(r.herb_common);
+        if(r.herb_latin) herbs.push(r.herb_latin);
+      });
+      unique(drugs).forEach(d=>{
+        const o = document.createElement('option'); o.value = d; druglist.appendChild(o);
+      });
+      unique(herbs).forEach(h=>{
+        const o = document.createElement('option'); o.value = h; herblist.appendChild(o);
+      });
+    }
+
+    function match(drug, herb){
+      const nd = norm(drug), nh = norm(herb);
+      if(!nd || !nh) return [];
+      return DATA.filter(r=>{
+        const drugMatch = [r.drug_generic, ...(r.drug_synonyms||[])].some(s=>norm(s).includes(nd));
+        const herbMatch = [r.herb_common, r.herb_latin].some(s=>norm(s||'').includes(nh));
+        // allow either direction (user might swap fields)
+        const drugMatchSwap = [r.drug_generic, ...(r.drug_synonyms||[])].some(s=>norm(s).includes(nh));
+        const herbMatchSwap = [r.herb_common, r.herb_latin].some(s=>norm(s||'').includes(nd));
+        return (drugMatch && herbMatch) || (drugMatchSwap && herbMatchSwap);
+      });
+    }
+
+    function render(results, drug, herb){
+      if(results.length===0){
+        out.innerHTML = `<p>No exact match found for <strong>${drug}</strong> × <strong>${herb}</strong>. Try a generic name (e.g., “warfarin”) or herb’s common/Latin name (e.g., “Hypericum perforatum”).</p>`;
+        return;
+      }
+      const items = results.map(r=>`
+        <li>
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div><strong>${r.drug_generic}</strong> × <strong>${r.herb_common}</strong>${r.herb_latin?` <span class="muted">(${r.herb_latin})</span>`:''}</div>
+            <div>${severityBadge(r.severity)}</div>
+          </div>
+          <div class="muted" style="margin-top:6px">Evidence: ${r.evidence||'—'}</div>
+          <div style="margin-top:8px"><strong>Effect:</strong> ${r.interaction_effect||'—'}</div>
+          <div style="margin-top:4px"><strong>Mechanism:</strong> ${r.mechanism||'—'}</div>
+          <div style="margin-top:4px"><strong>What to do:</strong> ${r.guidance||'—'}</div>
+          <div style="margin-top:8px"><strong>Sources:</strong>
+            <ul class="list">
+              ${(r.sources||[]).map(u=>`<li><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join('')}
+            </ul>
+          </div>
+        </li>
+      `).join('');
+      out.innerHTML = `<ul class="list">${items}</ul>`;
+    }
+
+    async function init(){
+      try{
+        msg.textContent = 'Loading data…';
+        const res = await fetch('./data.json', {cache:'no-store'});
+        if(!res.ok) throw new Error('Failed to load data.json');
+        DATA = await res.json();
+        populateLists();
+        msg.textContent = 'Ready.';
+      }catch(e){
+        msg.textContent = 'Could not load data.json. Place index.html and data.json in the same folder.';
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', ()=>{
+      render(match(drugInput.value, herbInput.value), drugInput.value, herbInput.value);
+    });
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter') document.getElementById('checkBtn').click();
+    });
+    init();
+  </script>
+</body>
+</html>

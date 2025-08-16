@@ -1,0 +1,184 @@
+[
+  {
+    "id": "stjohn_oc_1",
+    "drug_generic": "Ethinyl estradiol/Levonorgestrel",
+    "drug_synonyms": [
+      "oral contraceptive",
+      "birth control pill",
+      "EE/LNG",
+      "combined hormonal contraceptive"
+    ],
+    "herb_common": "St. John's wort",
+    "herb_latin": "Hypericum perforatum",
+    "interaction_effect": "Reduced contraceptive effectiveness; breakthrough bleeding; risk of unintended pregnancy.",
+    "mechanism": "Strong induction of CYP3A4 and P-glycoprotein increases hormone metabolism.",
+    "severity": "high",
+    "evidence": "clinical studies + pharmacokinetic data",
+    "guidance": "Avoid combination. Use alternative contraception or non-inducing antidepressant; consult clinician.",
+    "sources": [
+      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science",
+      "https://pubmed.ncbi.nlm.nih.gov/15914127/",
+      "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/st-john-wort",
+      "https://www.fda.gov/consumers/consumer-updates/mixing-medications-and-dietary-supplements-can-endanger-your-health"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "stjohn_cyclo_1",
+    "drug_generic": "Cyclosporine",
+    "drug_synonyms": [
+      "Sandimmune",
+      "Neoral"
+    ],
+    "herb_common": "St. John's wort",
+    "herb_latin": "Hypericum perforatum",
+    "interaction_effect": "Markedly reduced cyclosporine levels; transplant rejection risk.",
+    "mechanism": "CYP3A4 and P-glycoprotein induction.",
+    "severity": "high",
+    "evidence": "clinical reports",
+    "guidance": "Contraindicated. Do not combine.",
+    "sources": [
+      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science",
+      "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/st-john-wort"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "stjohn_arv_1",
+    "drug_generic": "Indinavir",
+    "drug_synonyms": [
+      "Crixivan"
+    ],
+    "herb_common": "St. John's wort",
+    "herb_latin": "Hypericum perforatum",
+    "interaction_effect": "Reduced antiretroviral levels; treatment failure risk.",
+    "mechanism": "CYP3A4 induction.",
+    "severity": "high",
+    "evidence": "clinical reports",
+    "guidance": "Contraindicated. Avoid combination.",
+    "sources": [
+      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "stjohn_warfarin_1",
+    "drug_generic": "Warfarin",
+    "drug_synonyms": [
+      "Coumadin",
+      "Jantoven"
+    ],
+    "herb_common": "St. John's wort",
+    "herb_latin": "Hypericum perforatum",
+    "interaction_effect": "May reduce anticoagulant effect and lower INR; interaction reports vary.",
+    "mechanism": "CYP induction increases warfarin metabolism.",
+    "severity": "medium",
+    "evidence": "case reports + PK rationale",
+    "guidance": "Avoid or monitor INR closely; consult clinician.",
+    "sources": [
+      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science",
+      "https://medlineplus.gov/druginfo/meds/a682277.html"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "ginkgo_warfarin_1",
+    "drug_generic": "Warfarin",
+    "drug_synonyms": [
+      "Coumadin",
+      "Jantoven"
+    ],
+    "herb_common": "Ginkgo",
+    "herb_latin": "Ginkgo biloba",
+    "interaction_effect": "Increased bleeding risk reported, including intracranial hemorrhage in some cases.",
+    "mechanism": "Antiplatelet effects; possible PK/PD interactions.",
+    "severity": "high",
+    "evidence": "observational + case reports",
+    "guidance": "Avoid combination or monitor closely; report bleeding.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4765589/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1490168/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991284/"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "licorice_digoxin_1",
+    "drug_generic": "Digoxin",
+    "drug_synonyms": [
+      "Lanoxin"
+    ],
+    "herb_common": "Licorice",
+    "herb_latin": "Glycyrrhiza glabra",
+    "interaction_effect": "Risk of digoxin toxicity precipitated by licorice-induced hypokalemia.",
+    "mechanism": "Glycyrrhizin causes mineralocorticoid effects leading to hypokalemia; increases digoxin toxicity risk.",
+    "severity": "high",
+    "evidence": "case reports + mechanistic",
+    "guidance": "Avoid licorice (glycyrrhizin-containing). Consider DGL only with clinician advice; monitor potassium.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6836258/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3498851/"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "kava_bzd_1",
+    "drug_generic": "Benzodiazepines (class)",
+    "drug_synonyms": [
+      "alprazolam",
+      "lorazepam",
+      "diazepam"
+    ],
+    "herb_common": "Kava",
+    "herb_latin": "Piper methysticum",
+    "interaction_effect": "Additive sedation; CNS depression; hepatotoxicity risk.",
+    "mechanism": "Kavalactones have CNS depressant activity; CYP interactions possible.",
+    "severity": "high",
+    "evidence": "case reports + mechanistic; FDA memo",
+    "guidance": "Avoid combination; do not drive; hepatotoxicity warning.",
+    "sources": [
+      "https://www.fda.gov/media/169556/download"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "valerian_sedatives_1",
+    "drug_generic": "Sedatives (class)",
+    "drug_synonyms": [
+      "benzodiazepines",
+      "Z-drugs",
+      "opioids",
+      "muscle relaxants"
+    ],
+    "herb_common": "Valerian",
+    "herb_latin": "Valeriana officinalis",
+    "interaction_effect": "Additive sedation and CNS depression.",
+    "mechanism": "Valerian constituents have sedative properties; pharmacodynamic interaction.",
+    "severity": "medium",
+    "evidence": "mechanistic + clinical caution",
+    "guidance": "Avoid or use with caution under medical supervision.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/Valerian-HealthProfessional/"
+    ],
+    "updated_at": "2025-08-16"
+  },
+  {
+    "id": "greentea_warfarin_1",
+    "drug_generic": "Warfarin",
+    "drug_synonyms": [
+      "Coumadin",
+      "Jantoven"
+    ],
+    "herb_common": "Green tea",
+    "herb_latin": "Camellia sinensis",
+    "interaction_effect": "May decrease INR due to vitamin K content in some preparations.",
+    "mechanism": "Vitamin K antagonizes warfarin anticoagulation.",
+    "severity": "medium",
+    "evidence": "case reports + rationale",
+    "guidance": "Avoid large, variable intake; maintain consistent diet; monitor INR.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK441964/"
+    ],
+    "updated_at": "2025-08-16"
+  }
+]
